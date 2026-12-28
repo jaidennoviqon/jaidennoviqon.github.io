@@ -1,0 +1,215 @@
+@font-face { font-family: Mincho; src: url(fonts/shippori-mincho-b1-latin-800-normal.woff2); font-weight: 800; font-display: swap; }
+@font-face { font-family: Spectral; src: url(fonts/spectral-latin-400-normal.woff2); font-display: swap; }
+@font-face { font-family: Spectral; src: url(fonts/spectral-latin-400-italic.woff2); font-style: italic; font-display: swap; }
+@font-face { font-family: Spectral; src: url(fonts/spectral-latin-600-normal.woff2); font-weight: 600; font-display: swap; }
+@font-face { font-family: Excalifont; src: url(fonts/excalifont.woff2); font-display: swap; }
+
+:root {
+  color-scheme: light;
+  /* The whole palette. Change a color here and it changes everywhere. */
+  --night: #c6d3e1;    /* sky at the top of the page */
+  --snow: #e9eef4;     /* the rest of the page */
+  --ink: #1b2530;      /* text */
+  --faint: #4c5b6a;    /* dates, notes */
+  --line: #8799ab;     /* the thin lines */
+  --signal: #b93524;   /* the one bright color: only where you are or where you can go */
+
+  /* The page hangs on two lines that cross at the center of the moon. */
+  --axis: calc(50% + 410px);   /* the vertical one, from the left */
+  --horizon: 150px;            /* the horizontal one, from the top */
+  --k: .8px;                   /* size of the moon and frog */
+  --title: Mincho, Georgia, serif;
+}
+.home { --horizon: 236px; --k: 1.08px; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--snow); overflow-x: clip; }
+body {
+  margin: 0; position: relative; isolation: isolate; min-height: 100vh; overflow-x: clip;
+  background: linear-gradient(var(--night), var(--snow) 620px); color: var(--ink);
+  font: 19px/1.65 Spectral, Georgia, serif;
+}
+a { color: inherit; text-decoration-color: var(--signal); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--signal); }
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+
+/* The two lines */
+body::before, body::after { content: ""; position: absolute; background: var(--line); }
+body::before { left: var(--axis); top: 0; bottom: 0; width: 1px; }
+body::after { top: var(--horizon); left: 0; right: 0; height: 1px; }
+
+/* Moon, branch and frog, all measured from where the lines cross */
+.sky { position: absolute; z-index: 1; left: var(--axis); top: var(--horizon); width: 0; height: 0; pointer-events: none; }
+.sky > * { position: absolute; }
+.moon { width: calc(800 * var(--k)); left: calc(-400 * var(--k)); top: calc(-400 * var(--k)); }
+.sky { --perch: 1500; --perch-x: -318; --perch-y: -186; --head: 200; --head-x: -188; --head-y: -96; }
+.perch { width: calc(var(--perch) * var(--k)); left: calc(var(--perch-x) * var(--k)); top: calc(var(--perch-y) * var(--k)); }
+.sky img { display: block; height: auto; max-width: none; margin: 0; }
+.head {
+  width: calc(var(--head) * var(--k)); left: calc(var(--head-x) * var(--k)); top: calc(var(--head-y) * var(--k));
+  transform-origin: calc(var(--neck-x) * var(--k)) calc(var(--neck-y) * var(--k)); transform: rotate(calc(var(--tilt, 0) * 1deg));
+}
+.head img { width: 100%; }
+.pupil {
+  position: absolute; width: calc(var(--pupil) * var(--k)); height: calc(var(--pupil) * .54 * var(--k));
+  left: calc((var(--eye-x) - var(--pupil) / 2) * var(--k)); top: calc((var(--eye-y) - var(--pupil) * .27) * var(--k));
+  border-radius: 50%; background: radial-gradient(circle at 28% 25%, #fff 0 14%, #12181e 18%);
+  transform: translate(calc(var(--x, 0) * 24%), calc(var(--y, 0) * 34%));
+}
+/* Where each frog's neck turns and where its eye sits, measured on its head picture */
+.frog-rest, .frog-jelly, .frog-midnight, .frog-summit { --head-x: -208; --head-y: 14; --neck-x: 160; --neck-y: 108; --eye-x: 115.5; --eye-y: 62; --pupil: 16; }
+
+.page { position: relative; z-index: 2; }
+main, footer { width: 640px; margin-left: calc(50% - 370px); }
+.top { position: absolute; top: 0; left: calc(50% - 370px); height: var(--horizon); display: flex; align-items: end; padding-bottom: 8px; }
+.top a { font: 800 20px/1.2 var(--title); text-decoration: none; }
+
+h1 { font: 800 54px/1.02 var(--title); letter-spacing: -.035em; margin: 0; text-wrap: balance; }
+h2 { font: 800 27px/1.2 var(--title); letter-spacing: -.02em; margin: 56px 0 14px; }
+h3 { font-size: 21px; line-height: 1.3; font-weight: 600; margin: 36px 0 10px; }
+p { margin: 0 0 24px; text-wrap: pretty; }
+time { color: var(--faint); font-size: 16px; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+
+/* Essay */
+main { padding: calc(var(--horizon) + 20px) 0 0; }
+header { max-width: 500px; min-height: 210px; padding-bottom: 48px; }
+header h1 { margin: 8px 0 14px; }
+.sub { color: var(--faint); margin: 0; }
+
+/* Contents: points on the vertical line */
+.contents { position: absolute; left: var(--axis); top: 440px; bottom: 96px; width: 170px; font-size: 14.5px; line-height: 1.35; color: var(--faint); }
+.contents div { position: sticky; top: 48px; }
+.contents ul { list-style: none; margin: 0; padding: 0; }
+.contents li { margin: 0 0 14px; }
+.contents li ul { margin-top: 14px; }
+.contents a { position: relative; display: block; padding-left: 22px; text-decoration: none; }
+.contents a::before {
+  content: ""; position: absolute; left: -5px; top: 4px; width: 11px; height: 11px;
+  border: 1px solid var(--line); border-radius: 50%; background: var(--snow);
+}
+.contents ul ul a::before { left: -3px; top: 6px; width: 7px; height: 7px; }
+.contents .here { color: var(--ink); }
+.contents .here::before { background: var(--signal); border-color: var(--signal); }
+
+/* Footnotes: handwritten, to the left of the text */
+.note {
+  float: left; clear: left; width: 180px; margin: 4px 0 18px -212px;
+  font: 14.5px/1.45 Excalifont, "Comic Sans MS", cursive; color: var(--faint); overflow-wrap: break-word;
+}
+.ref { font: 600 13px/0 Spectral, serif; color: var(--signal); vertical-align: super; padding-left: 1px; }
+.note .ref { padding-right: 5px; }
+
+blockquote { margin: 32px 0; padding-left: 28px; border-left: 1px solid var(--line); font-size: 21px; font-style: italic; }
+main img { display: block; max-width: 100%; height: auto; margin: 36px auto; }
+main ul, main ol { margin: 0 0 24px; padding-left: 26px; }
+/* A pause in the text: the moon and its lines, very small */
+hr {
+  border: 0; height: 31px; margin: 44px 0;
+  background: radial-gradient(circle at center, #fff 0 6px, var(--line) 6.5px 7px, transparent 7.5px 11px, var(--line) 11.5px 12px, transparent 12.5px) center / 31px 31px no-repeat,
+              linear-gradient(var(--line), var(--line)) center / 110px 1px no-repeat;
+}
+pre { overflow-x: auto; padding: 14px 18px; background: #dbe4ed; font-size: 15px; line-height: 1.5; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: .85em; }
+table { display: block; overflow-x: auto; border-collapse: collapse; margin-bottom: 24px; }
+th, td { text-align: left; padding: 6px 18px 6px 0; border-bottom: 1px solid var(--line); }
+footer { padding-top: 32px; color: var(--faint); font-size: 16px; }
+.page { padding-bottom: 110px; }
+
+/* Home: your name stands on the horizon, and each essay reaches out to the line */
+.home main { width: auto; margin: 0; padding: 0; }
+.home h1 {
+  position: absolute; left: calc(50% - 370px); top: calc(var(--horizon) - 14px); transform: translateY(-100%);
+  max-width: 400px; font-size: 80px; line-height: 1;
+}
+.home .sub { position: absolute; left: calc(50% - 370px); top: calc(var(--horizon) + 14px); }
+.list { list-style: none; margin: 0 !important; padding: 510px 0 0 calc(50% - 370px) !important; }
+.list a { display: flex; align-items: center; min-height: 52px; text-decoration: none; }
+.list a > span { flex: 0 0 780px; display: flex; align-items: center; gap: 18px; font-size: 23px; line-height: 1.3; }
+.list b { font-weight: 400; }
+.list i { flex: 1; min-width: 40px; height: 1px; background: var(--line); opacity: .55; position: relative; }
+.list i::after {
+  content: ""; position: absolute; right: -6px; top: -5px; width: 11px; height: 11px;
+  border: 1px solid var(--line); border-radius: 50%; background: var(--snow);
+}
+.list a:hover i { background: var(--signal); opacity: 1; }
+.list a:hover i::after { background: var(--signal); border-color: var(--signal); }
+.list time { padding-left: 24px; }
+
+/* Narrower than the full layout: the moon moves to the corner, notes drop into the text. */
+@media (max-width: 1220px) {
+  :root, .home { --axis: calc(100% - 150px); --horizon: 140px; --k: .72px; }
+  body::before { bottom: auto; height: 330px; }
+  main, footer { width: auto; max-width: 640px; margin-inline: auto; }
+  .page { padding-inline: 24px; }
+  .top { left: max(24px, 50% - 320px); }
+  main { padding-top: 330px; }
+  header { min-height: 0; max-width: none; }
+  .contents { display: none; }
+  .note { float: none; display: block; width: auto; margin: 10px 0 10px 20px; }
+  .home main { max-width: 640px; margin-inline: auto; padding-top: 320px; }
+  .home h1, .home .sub { position: static; transform: none; max-width: none; }
+  .home h1 { font-size: 64px; margin-bottom: 14px; }
+  .list { padding: 40px 0 0 5px !important; }
+  .list li { border-left: 1px solid var(--line); padding: 0 0 22px 22px; position: relative; }
+  .list li::before { content: ""; position: absolute; left: -6px; top: 10px; width: 11px; height: 11px; border: 1px solid var(--line); border-radius: 50%; background: var(--snow); }
+  .list li:last-child { border-color: transparent; }
+  .list a { display: block; min-height: 0; }
+  .list a > span { display: block; }
+  .list i { display: none; }
+  .list time { padding: 0; }
+}
+@media (max-width: 560px) {
+  :root, .home { --axis: calc(100% - 118px); --horizon: 116px; --k: .56px; }
+  body { font-size: 18px; }
+  body::before { height: 262px; }
+  .page { padding-inline: 20px; }
+  .top { left: 20px; }
+  .top a { max-width: 90px; }
+  main { padding-top: 272px; }
+  h1 { font-size: 42px; }
+  .home main { padding-top: 262px; }
+  .home h1 { font-size: 54px; line-height: 1.06; }
+}
+/* ---- Variants that change the world around the frog ---- */
+/* A painted strip that runs across the whole page, behind everything */
+.land { position: absolute; z-index: -1; left: 50%; top: var(--land); transform: translateX(-50%); width: max(100%, 1560px); max-width: none; pointer-events: none; }
+
+/* jelly: the frog rides a moon jelly */
+.jelly.home { --k: .98px; }
+.jelly .list { padding-top: 540px !important; }
+
+/* summit: the frog has the mountain to itself */
+.summit { --land: 170px; }
+.summit.home { --land: 300px; --k: 1px; }
+.summit .list { padding-top: 550px !important; }
+.summit:not(.home) main { padding-top: 430px; }
+.summit:not(.home) header { min-height: 0; max-width: 560px; }
+.summit .contents { top: 510px; }
+
+/* midnight: dark sky above, and the essay is written on the snow below it */
+.midnight { --land: 180px; --edge: calc(var(--land) + max(156px, 10vw)); background: url(stars.svg) top center no-repeat, linear-gradient(#0a1030, #2b3f7d var(--edge), var(--snow) var(--edge)); }
+.midnight.home { --land: 330px; }
+.midnight .top a, .midnight.home h1, .midnight.home .sub { color: #f2f6fc; }
+.midnight:not(.home) main { padding-top: 440px; }
+.midnight:not(.home) header { min-height: 0; max-width: 560px; }
+.midnight .contents { top: 520px; }
+.midnight .list { padding-top: 550px !important; }
+
+@media (max-width: 1220px) {
+  .jelly.home, .summit.home { --k: .7px; }
+  .jelly .list, .summit .list, .midnight .list { padding-top: 40px !important; }
+  .midnight, .midnight.home { --land: 160px; }
+  .summit, .summit.home { --land: 190px; }
+  .jelly main, .summit:not(.home) main, .summit.home main { padding-top: 370px; }
+  .summit:not(.home) header { min-height: 0; }
+  .midnight:not(.home) main, .midnight.home main { padding-top: 390px; }
+  .midnight.home h1 { color: var(--ink); } .midnight.home .sub { color: var(--faint); }
+}
+@media (max-width: 560px) {
+  .jelly.home, .summit.home { --k: .56px; }
+  .midnight, .midnight.home { --land: 118px; }
+  .summit, .summit.home { --land: 120px; }
+  .jelly main, .summit:not(.home) main, .summit.home main { padding-top: 304px; }
+  .midnight:not(.home) main, .midnight.home main { padding-top: 324px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

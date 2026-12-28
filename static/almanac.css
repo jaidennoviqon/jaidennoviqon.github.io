@@ -1,0 +1,131 @@
+/* ALMANAC: an engraved frog under the lunar month, and plenty of room to read. */
+@font-face { font-family: Goudy; src: url(fonts/sorts-mill-goudy-latin-400-normal.woff2); font-display: swap; }
+@font-face { font-family: Goudy; src: url(fonts/sorts-mill-goudy-latin-400-italic.woff2); font-style: italic; font-display: swap; }
+@font-face { font-family: Spectral; src: url(fonts/spectral-latin-400-normal.woff2); font-display: swap; }
+@font-face { font-family: Spectral; src: url(fonts/spectral-latin-400-italic.woff2); font-style: italic; font-display: swap; }
+@font-face { font-family: Spectral; src: url(fonts/spectral-latin-600-normal.woff2); font-weight: 600; font-display: swap; }
+@font-face { font-family: Excalifont; src: url(fonts/excalifont.woff2); font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --paper: #eef1f4;
+  --ink: #1d2740;
+  --faint: #56617a;
+  --line: #bcc5d2;
+  --seal: #b23a2a;     /* the one red: the stamp, where you are, where you can go */
+  --title: Goudy, Georgia, serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); overflow-x: clip; scroll-behavior: smooth; }
+body { margin: 0; overflow-x: clip; color: var(--ink); font: 17px/1.7 Spectral, Georgia, serif; }
+a { color: inherit; text-decoration-color: var(--seal); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+a:hover { color: var(--seal); }
+:focus-visible { outline: 2px solid var(--seal); outline-offset: 4px; }
+h1, h2 { font-family: var(--title); font-weight: 400; margin: 0; text-wrap: balance; }
+time { white-space: nowrap; }
+
+.page { position: relative; width: min(580px, 100% - 48px); margin: 0 auto; padding: 0 0 56px; }
+.phase { display: block; fill: var(--ink); }
+.phase circle, .arc circle { fill: #fff; stroke: var(--ink); stroke-width: .9; }
+
+/* The frog, and the head that turns on its neck */
+.frog { position: relative; width: var(--frog); margin: 0 auto; pointer-events: none; }
+.frog img { display: block; width: 100%; margin: 0; }
+.frog .head { position: absolute; left: 28.57%; top: 7.4%; width: 42.86%; transform-origin: 50% 76%; transform: rotate(calc(var(--tilt, 0) * 1deg)); }
+
+/* Home: one centered column, read from top to bottom like a title page */
+.home .page { width: min(560px, 100% - 48px); }
+.sign { width: 310px; max-width: 82%; margin: 40px auto 0; }
+.arc { display: block; width: 100%; fill: var(--ink); overflow: visible; }
+.arc .tonight circle { stroke: var(--seal); stroke-width: 1.8; }
+.arc .tonight path { fill: var(--seal); }
+.sign .frog { --frog: 44%; margin-top: -39%; }
+.home h1 { font-size: 46px; line-height: 1.1; letter-spacing: -.01em; text-align: center; margin: 18px 0 14px; }
+.about { width: min(420px, 100%); margin: 0 auto 44px; text-align: center; font-size: 16px; line-height: 1.65; color: var(--faint); }
+.about p { margin: 0 0 10px; text-wrap: balance; }
+.about .links { display: flex; justify-content: center; margin: 4px 0 0; }
+.links a, .links span { display: grid; place-items: center; width: 44px; height: 44px; }
+.links svg { display: block; width: 19px; height: 19px; }
+
+/* The rows of essays, on the home page and after an essay */
+.list { list-style: none; margin: 0 !important; padding: 0 !important; }
+.list li { border-top: 1px solid var(--line); }
+.list li:last-child { border-bottom: 1px solid var(--line); }
+.list a { display: grid; grid-template-columns: 22px 1fr auto; gap: 0 16px; align-items: center; padding: 14px 2px; text-decoration: none; }
+.list .phase { width: 22px; }
+.list b, .list span { display: block; }
+.list b { font: 22px/1.25 var(--title); text-wrap: balance; }
+.list span { font-size: 14.5px; line-height: 1.5; color: var(--faint); margin-top: 1px; }
+.list time { font-size: 13.5px; color: var(--faint); }
+
+/* Essay */
+.top { text-align: center; padding: 28px 0 0; font: 18px/1.3 var(--title); }
+.top a { text-decoration: none; }
+header { text-align: center; padding: 40px 0 40px; }
+header .phase { width: 38px; margin: 0 auto 12px; }
+header p { margin: 0; }
+.when, .length { font-size: 14px; line-height: 1.5; color: var(--faint); }
+.essay h1 { font-size: 40px; line-height: 1.12; letter-spacing: -.01em; margin: 8px 0 8px; }
+.essay .sub { font: italic 19px/1.4 var(--title); color: var(--faint); margin-bottom: 8px; text-wrap: balance; }
+main p { margin: 0 0 22px; text-wrap: pretty; }
+main h2 { font-size: 26px; line-height: 1.2; margin: 44px 0 12px; scroll-margin-top: 28px; }
+h3 { font-size: 17.5px; line-height: 1.4; margin: 30px 0 8px; scroll-margin-top: 28px; }
+.seal { display: inline-block; width: 21px; height: 21px; margin: 0 0 0 4px; vertical-align: -4px; }
+
+/* Contents wait in the left margin, footnotes in the right one */
+.contents { position: absolute; left: -224px; top: 0; bottom: 0; width: 180px; padding-top: 290px; font-size: 13.5px; line-height: 1.4; color: var(--faint); }
+.contents div { position: sticky; top: 48px; }
+.contents p { font: 17px/1.3 var(--title); color: var(--ink); margin: 0 0 12px; }
+.contents ul { list-style: none; margin: 0; padding: 0; }
+.contents ul ul { padding-left: 16px; }
+.contents li { margin: 7px 0; }
+.contents a { position: relative; display: block; text-decoration: none; }
+.contents .here { color: var(--ink); }
+/* a small red moon beside the part you are in */
+.contents .here::before { content: ""; position: absolute; left: -17px; top: .42em; width: 8px; height: 8px; border-radius: 50%; background: var(--seal); }
+.note {
+  float: right; clear: right; width: 180px; margin: 3px -224px 16px 0;
+  font: 13.5px/1.5 Excalifont, "Comic Sans MS", cursive; color: var(--faint); overflow-wrap: break-word;
+}
+.ref { font-size: 12px; line-height: 0; color: var(--seal); vertical-align: super; padding-left: 1px; }
+.note .ref { padding-right: 5px; }
+
+blockquote { margin: 30px 0; padding: 0 28px; font: italic 21px/1.45 var(--title); }
+main > p > img:not(.seal) { display: block; max-width: 100%; height: auto; margin: 40px auto; }
+main ul, main ol { margin: 0 0 22px; padding-left: 26px; }
+/* A pause: three small moons */
+hr { border: 0; height: 10px; width: 78px; margin: 40px auto; background: radial-gradient(circle, var(--ink) 3.5px, transparent 4px) center / 26px 10px; }
+pre { overflow-x: auto; margin: 0 0 28px; padding: 14px 18px; background: #e1e6ed; border-radius: 3px; font: 13px/1.6 ui-monospace, Consolas, monospace; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: .84em; }
+table { display: block; overflow-x: auto; border-collapse: collapse; margin-bottom: 28px; }
+th, td { text-align: left; padding: 8px 20px 8px 0; border-bottom: 1px solid var(--line); }
+
+/* After the last word: where to go next, and how to cite it for the few who need to */
+.end { padding-top: 34px; }
+.more h2 { font-size: 21px; line-height: 1.3; margin: 0 0 12px; text-align: center; color: var(--faint); }
+.cite { margin-top: 26px; font-size: 14.5px; color: var(--faint); }
+.cite summary { width: fit-content; margin: 0 auto; padding: 6px 10px; cursor: pointer; }
+.cite summary:hover { color: var(--seal); }
+.cite pre { margin: 10px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); }
+footer { padding-top: 44px; text-align: center; font-size: 14px; line-height: 1.6; color: var(--faint); }
+footer .frog { --frog: 88px; margin-bottom: 14px; }
+footer p { margin: 0; }
+.credit { font: italic 17px/1.5 var(--title); }
+.home footer { padding-top: 32px; }
+footer .credit:not(:first-child) { margin-top: 12px; }
+
+/* No margins to spare: contents sit under the title, notes under their line */
+@media (max-width: 1060px) {
+  .contents { position: static; width: auto; padding: 14px 0; margin-bottom: 32px; border: solid var(--line); border-width: 1px 0; font-size: 15px; }
+  .contents div { position: static; }
+  .contents .here { color: inherit; } .contents .here::before { display: none; }
+  .note { float: none; display: block; width: auto; margin: 10px 0 10px 18px; font-size: 14px; }
+}
+@media (max-width: 560px) {
+  .page, .home .page { width: calc(100% - 44px); }
+  .sign { margin-top: 28px; } .home h1 { font-size: 40px; } .about { margin-bottom: 34px; }
+  .list a { grid-template-columns: 20px 1fr; gap: 0 14px; } .list .phase { width: 20px; } .list time { grid-column: 2; margin-top: 2px; }
+  .essay h1 { font-size: 34px; } header { padding: 32px 0 30px; }
+  blockquote { padding: 0 14px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

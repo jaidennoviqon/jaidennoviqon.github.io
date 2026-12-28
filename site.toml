@@ -1,0 +1,24 @@
+# Everything about the site you might want to change without touching code.
+name = "Jaiden McCants"
+line = "Essays"
+
+# The whole look: almanac or moon
+design = "almanac"
+
+# Only for moon, which comes in four scenes: rest, midnight, jelly, summit
+variant = "midnight"
+
+# Where the site lives. Used in the citation at the end of each essay.
+address = "https://jaidennoviqon.github.io"
+
+# Your accounts, shown as icons under your About. Leave one empty and its icon is hidden.
+twitter = "jaiden_noviqon"                  # the name after x.com/
+instagram = "jaiden_noviqon"  # the name after instagram.com/
+linkedin = "jaiden-mccants-4a44623b5"                 # the part after linkedin.com/in/
+
+# Shown at the bottom of every page. Leave it empty to hide it.
+credit = "This website was designed and built by AI."
+
+# Put an email here and each essay ends with a "reply by email" link.
+# Leave it empty and no link appears. Anyone can read it once the site is up.
+email = ""
