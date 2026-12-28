@@ -1,6 +1,6 @@
 # Everything about the site you might want to change without touching code.
 name = "Jaiden McCants"
-line = "Essays"
+line = "hi"
 
 # The whole look: almanac or moon
 design = "almanac"
